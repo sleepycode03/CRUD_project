@@ -9,7 +9,7 @@
 ![EJS](https://img.shields.io/badge/View-EJS-B4CA65?style=flat-square)
 
 
-<p><strong>📅 최초 개발: <code>2023.06.01</code></strong></p>
+<p><strong>📅 <code>2023.06.01</code></strong></p>
 
 </div>
 
