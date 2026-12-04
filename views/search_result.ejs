@@ -1,27 +1,49 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <title>검색 결과</title>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="/css/style.css">
+  <title>검색 결과 - 자유 게시판</title>
 </head>
 <body>
-    <div class="new_post_btn" onclick="location.href='/';">전체 글 보기</div>
-    <div class="main_container">
-        <div class="header">
-            <div class="title">제목</div>
-            <div class="date">날짜</div>
-        </div>
-        <div class="post_list">
-            <% post_list.forEach((post) => { %>
-                <div class="post_item">
-                    <div class="post_title" onclick="location.href='./read/<%= post.id %>';"><%= post.title %></div>
-                    <div class="post_date"><%= post.date %></div>
-                </div>
-            <% }) %>
-        </div>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand-area">
+        <a href="/" class="brand-title">검색 결과</a>
+        <span class="count-badge">총 <%= post_list.length %>건</span>
+      </div>
+      <a href="/" class="btn">전체 글 보기</a>
+    </header>
+
+    <div class="toolbar">
+      <form class="search-form" action="/search" accept-charset="utf-8" name="search-post" method="post">
+        <input class="search-input" type="text" name="inputPost" placeholder="제목 또는 내용 검색..." />
+        <button type="submit" class="btn">검색</button>
+      </form>
     </div>
+
+    <main class="card">
+      <div class="board-header">
+        <div class="col-num">번호</div>
+        <div>제목</div>
+        <div class="col-date">작성일</div>
+      </div>
+
+      <div class="post_list">
+        <% if (post_list.length === 0) { %>
+          <div class="empty-state">검색 조건에 일치하는 게시글이 없습니다.</div>
+        <% } %>
+        <% post_list.forEach((post) => { %>
+          <div class="post-row" onclick="location.href='/read/<%= post.id %>';">
+            <div class="post-id"><%= post.id %></div>
+            <div class="post-title"><%= post.title %></div>
+            <div class="post-date"><%= post.date %></div>
+          </div>
+        <% }) %>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

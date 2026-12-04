@@ -1,23 +1,39 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="../css/style.css">
-    <title>글 수정</title>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="/css/style.css">
+  <title>게시글 수정</title>
 </head>
 <body>
-    <form action="/modify/<%= post[0].id %>" accept-charset="utf-8" name="modify-post" method="post">
-        <div class="main_container">
-            <input type="text" name="title" class="input_title" placeholder="제목" value="<%= post[0].title %>"/>
-            <hr/>
-            <textarea cols="112" rows="30" name="detail" class="input_detail" placeholder="내용"><%= post[0].detail %></textarea>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <a href="/read/<%= post[0].id %>" class="back-link">← 게시글로 돌아가기</a>
+    </header>
+
+    <main class="card form-card">
+      <h1 class="form-heading">게시글 수정</h1>
+      <form action="/modify/<%= post[0].id %>" accept-charset="utf-8" name="modify-post" method="post">
+        <div class="form-group">
+          <label class="form-label" for="post-title">제목</label>
+          <input id="post-title" type="text" name="title" class="input-title" placeholder="제목을 입력하세요" value="<%= post[0].title %>" />
         </div>
-        <div class="btn-group">
-            <button type="submit"class="post_modify_btn">저장</button>
-            <button class="post_delete_btn" onclick="location.href='../../read/<%= post[0].id %>';">취소</button>
+
+        <div class="form-group">
+          <label class="form-label" for="post-detail">내용</label>
+          <textarea id="post-detail" name="detail" class="input-detail" placeholder="내용을 입력하세요"><%= post[0].detail %></textarea>
         </div>
-    </form>
+
+        <div class="action-bar">
+          <div class="action-bar-right">
+            <button type="button" class="btn" onclick="location.href='/read/<%= post[0].id %>';">취소</button>
+            <button type="submit" class="btn btn-primary">수정 저장</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
 </body>
 </html>

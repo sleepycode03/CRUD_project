@@ -1,23 +1,37 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="../css/style.css">
-    <title>게시글</title>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="/css/style.css">
+  <title><%= post[0].title %> - 자유 게시판</title>
 </head>
 <body>
-    <div class="main_container">
-        <div class="post_detail_title"><%= post[0].title %></div>
-        <hr/>
-        <div class="post_detail_detail"><pre><%= post[0].detail %></pre></div>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <a href="/" class="back-link">← 목록으로 돌아가기</a>
+    </header>
+
+    <article class="card article-card">
+      <div class="article-head">
+        <h1 class="article-title"><%= post[0].title %></h1>
+        <div class="article-meta">
+          <span>번호 #<%= post[0].id %></span>
+          <span>작성일 <%= post[0].date %></span>
+        </div>
+      </div>
+
+      <pre class="article-body"><%= post[0].detail %></pre>
+    </article>
+
+    <div class="action-bar">
+      <button type="button" class="btn" onclick="location.href='/'">목록</button>
+      <div class="action-bar-right">
+        <button type="button" class="btn" onclick="location.href='/modify/<%= post[0].id %>';">수정</button>
+        <button type="button" class="btn btn-danger" onclick="if(confirm('글을 삭제하시겠습니까?')){location.href='/delete/<%= post[0].id %>';}">삭제</button>
+      </div>
     </div>
-    <div class="btn-group">
-        <button class="back_to_post_list" onclick="location.href='/'">목록</button>
-        <button class="post_modify_btn" onclick="location.href='../../modify/<%= post[0].id %>';">수정</button>
-        <button class="post_delete_btn" onclick="var result = confirm('글을 삭제하시겠습니까?'); if(result){location.href='../../delete/<%= post[0].id %>';}">삭제</button>
-        <div class="post_detail_date"><%= post[0].date %></div>
-    </div>
+  </div>
 </body>
 </html>
