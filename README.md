@@ -8,6 +8,9 @@
 ![SQLite3](https://img.shields.io/badge/SQLite3-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![EJS](https://img.shields.io/badge/View-EJS-B4CA65?style=flat-square)
 
+
+<sub>최초 개발: 2023.06.01</sub>
+
 </div>
 
 ---
