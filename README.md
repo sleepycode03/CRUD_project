@@ -40,3 +40,9 @@ node app.js
 ```
 
 실행 후 브라우저에서 `http://localhost:3000`으로 접속합니다.
+
+## 실행 화면
+
+| 게시글 목록 | 게시글 작성 |
+| :---: | :---: |
+| ![게시글 목록](screenshots/list.png) | ![게시글 작성](screenshots/create.png) |
